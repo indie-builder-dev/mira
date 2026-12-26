@@ -13,11 +13,17 @@ export type AssistantMessageInput = z.infer<typeof assistantMessageSchema>;
 
 const monthKey = z
   .string()
-  .regex(/^\d{4}-\d{2}$/, "mês inválido (use AAAA-MM)");
+  .regex(/^\d{4}-(0[1-9]|1[0-2])$/, "mês inválido (use AAAA-MM)");
 
-const dateKey = z
+// a data precisa existir no calendario: o Date do JS aceita 2026-02-31 e vira 3 de marco, o que
+// devolveria um periodo diferente do pedido sem avisar
+export const dateKey = z
   .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, "data inválida (use AAAA-MM-DD)");
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "data inválida (use AAAA-MM-DD)")
+  .refine((value) => {
+    const date = new Date(`${value}T00:00:00.000Z`);
+    return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  }, "essa data não existe no calendário");
 
 // buscar: termo obrigatorio; mes e limite opcionais
 export const buscarArgsSchema = z.object({

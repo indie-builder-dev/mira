@@ -34,6 +34,7 @@ model User {
   expenseAreaMap     ExpenseAreaMap[]
   bankConnection     BankConnection?
   bankSnapshots      BankBalanceSnapshot[]
+  apiTokens          ApiToken[]
 
   @@map("users")
 }
@@ -382,4 +383,22 @@ model BankBalanceSnapshot {
   @@unique([userId, month])
   @@index([userId])
   @@map("bank_balance_snapshots")
+}
+
+// token pessoal que o usuario cria pra um agente externo (Codex, Claude Code) ler os dados
+// dele pelo MCP. o valor aparece uma vez so, na criacao: aqui fica apenas o SHA-256, entao
+// quem ler esta tabela nao consegue usar o token. revogar = apagar a linha.
+model ApiToken {
+  id         String    @id @default(uuid())
+  userId     String
+  name       String // apelido dado pelo usuario (ex: "Claude Code do notebook")
+  tokenHash  String    @unique // sha256 em hex do token completo
+  lastFour   String // ultimos 4 caracteres, so pra reconhecer o token na lista
+  expiresAt  DateTime
+  lastUsedAt DateTime?
+  createdAt  DateTime  @default(now())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("api_tokens")
 }

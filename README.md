@@ -37,6 +37,23 @@ npm run dev
 - **Backend**: Fastify, Prisma, Postgres, argon2 (hash de senha), JWT em cookie httpOnly
 - **Tema**: dark, preto + verde
 
+## MCP (Claude Code, Codex)
+
+A API expõe `POST /mcp`, somente leitura, pra agentes de IA analisarem os dados do dono do token.
+O token é criado no menu do usuário, em **Acesso para IA**, que já mostra a configuração pronta
+de cada agente. Ele vale 90 dias, aparece uma vez só e pode ser excluído na mesma tela.
+
+- `listar_dados` e `ler_dados`: registros brutos, em páginas (catálogo em `api/src/modules/mcp/collections.ts`)
+- demais ferramentas: as mesmas do assistente (`api/src/modules/assistant/tools.ts`)
+
+Tabela nova só chega ao agente depois de entrar no catálogo.
+
+Testes, com um Postgres **local** já migrado (criam e apagam usuários):
+
+```bash
+DATABASE_URL="postgresql://mira:mira@localhost:5432/mira" npm test --workspace=api
+```
+
 ## Deploy
 
 - **Vercel** → root `web`, build `vite build`, output `dist`

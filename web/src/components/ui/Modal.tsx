@@ -14,17 +14,19 @@ type ModalProps = {
   title: string;
   children: ReactNode;
   className?: string;
+  /** false = clicar fora nao fecha (conteudo que se perderia num clique sem querer) */
+  isDismissable?: boolean;
 };
 
 // modal base do sistema: overlay escurecido + card com o estilo padrao (rounded-2xl, blur).
 // no mobile vira bottom sheet (encostado embaixo, largura total) e o corpo rola quando o
 // formulario passa da altura da tela
-export function Modal({ isOpen, onOpenChange, title, children, className }: ModalProps) {
+export function Modal({ isOpen, onOpenChange, title, children, className, isDismissable = true }: ModalProps) {
   return (
     <ModalOverlay
       isOpen={isOpen}
       onOpenChange={onOpenChange}
-      isDismissable
+      isDismissable={isDismissable}
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center sm:p-4"
     >
       <AriaModal

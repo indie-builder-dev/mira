@@ -14,6 +14,8 @@ import { extrasRoutes } from "./modules/extras/extras.routes.js";
 import { cofreRoutes } from "./modules/cofre/cofre.routes.js";
 import { saldoBancoRoutes } from "./modules/saldo-banco/saldo-banco.routes.js";
 import { assistantRoutes } from "./modules/assistant/assistant.routes.js";
+import { mcpRoutes } from "./modules/mcp/mcp.routes.js";
+import { mcpTokensRoutes } from "./modules/mcp/tokens.routes.js";
 
 const MUTATING = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
@@ -38,6 +40,8 @@ export async function buildApp() {
   // cross-site sem depender de cookie legivel pelo front (que nao funciona cross-domain).
   app.addHook("preHandler", async (request, reply) => {
     if (!MUTATING.has(request.method)) return;
+    // so o /mcp: ele ignora o cookie e exige um token no header, que o navegador nao envia sozinho
+    if (request.routeOptions.config?.skipCsrf) return;
     if (request.headers.origin !== env.CORS_ORIGIN) {
       return reply.code(403).send({ error: "Origem nao permitida" });
     }
@@ -55,6 +59,8 @@ export async function buildApp() {
   await app.register(cofreRoutes, { prefix: "/cofre" });
   await app.register(saldoBancoRoutes, { prefix: "/saldo-banco" });
   await app.register(assistantRoutes, { prefix: "/assistant" });
+  await app.register(mcpTokensRoutes, { prefix: "/mcp-tokens" });
+  await app.register(mcpRoutes, { prefix: "/mcp" });
 
   return app;
 }

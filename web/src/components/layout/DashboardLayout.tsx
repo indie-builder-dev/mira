@@ -9,6 +9,7 @@ import {
   Dialog,
   Modal as AriaModal,
   ModalOverlay,
+  type Key,
 } from "react-aria-components";
 import {
   ArrowDownUp,
@@ -18,6 +19,7 @@ import {
   CalendarDays,
   ChevronsUpDown,
   Home,
+  KeyRound,
   Landmark,
   LogOut,
   Menu as MenuIcon,
@@ -66,6 +68,17 @@ function SidebarContent({
   onLogout: () => void;
   onNavigate?: () => void;
 }) {
+  const navigate = useNavigate();
+
+  function handleMenuAction(key: Key) {
+    if (key === "logout") {
+      onLogout();
+      return;
+    }
+    onNavigate?.();
+    navigate({ to: "/acesso-ia" });
+  }
+
   return (
     <>
       <div className="flex min-h-0 flex-col gap-8">
@@ -113,7 +126,14 @@ function SidebarContent({
           <ChevronsUpDown className="h-4 w-4 text-faint" />
         </AriaButton>
         <Popover className="w-[var(--trigger-width)] rounded-xl border border-border bg-surface-2 p-1 shadow-card outline-none">
-          <Menu className="outline-none" onAction={onLogout}>
+          <Menu className="outline-none" onAction={handleMenuAction}>
+            <MenuItem
+              id="acesso-ia"
+              className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted outline-none data-[focused]:bg-white/5 data-[focused]:text-heading"
+            >
+              <KeyRound className="h-4 w-4" />
+              Acesso para IA
+            </MenuItem>
             <MenuItem
               id="logout"
               className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted outline-none data-[focused]:bg-white/5 data-[focused]:text-heading"

@@ -20,6 +20,7 @@ import { InvestimentosPage } from "./features/investimentos/InvestimentosPage";
 import { PatrimonioPage } from "./features/patrimonio/PatrimonioPage";
 import { CofrePage } from "./features/cofre/CofrePage";
 import { SaldoBancoPage } from "./features/saldo-banco/SaldoBancoPage";
+import { AcessoIaPage } from "./features/acesso-ia/AcessoIaPage";
 
 type RouterContext = { queryClient: QueryClient };
 
@@ -119,6 +120,12 @@ const saldoBancoRoute = createRoute({
   component: SaldoBancoPage,
 });
 
+const acessoIaRoute = createRoute({
+  getParentRoute: () => appLayoutRoute,
+  path: "/acesso-ia",
+  component: AcessoIaPage,
+});
+
 const routeTree = rootRoute.addChildren([
   loginRoute,
   signupRoute,
@@ -133,6 +140,7 @@ const routeTree = rootRoute.addChildren([
     patrimonioRoute,
     cofreRoute,
     saldoBancoRoute,
+    acessoIaRoute,
   ]),
 ]);
 

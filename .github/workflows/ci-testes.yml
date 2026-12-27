@@ -1,13 +1,16 @@
 name: CI Testes
 
-# Roda as tarefas de CI do turbo.json a cada push e substitui o Vercel CI.
+# Roda as tarefas de CI do turbo.json a cada push de branch.
 #
 # CI_TESTES_RUNNER (Settings, Secrets and variables, Actions, Variables) diz
 # onde roda: instabox-large é o InstaBox com 8 vCPUs e ubuntu-latest é o
 # GitHub, se o InstaBox cair. Sem a variável, nada roda.
+#
+# Só testa antes do merge. O merge na development ou na main não repete os
+# testes; o release continua testado porque sai de uma branch app/*.
 on:
   push:
-    branches: ["**"]
+    branches-ignore: [main, development]
 
 # Push novo na mesma branch cancela a rodada anterior.
 concurrency:
